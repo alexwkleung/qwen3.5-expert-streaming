@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-16gb"
+version = "0.1.0"
+description = "MoE expert-offloading inference engine for Qwen3.5-35B-A3B on 16GB Apple Silicon"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.22.0",
+    "safetensors>=0.4.0",
+    "huggingface-hub>=0.24.0",
+    "tokenizers>=0.20.0",
+    "numpy>=1.26.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+]
+
+[project.scripts]
+llm-16gb = "llm_16gb.cli:main"
+llm-16gb-server = "llm_16gb.server:main"
+llm-16gb-prepare = "llm_16gb.prepare_weights:main"
+
+[tool.setuptools.packages.find]
+include = ["llm_16gb*"]
