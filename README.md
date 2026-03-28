@@ -6,6 +6,8 @@ Running Qwen3.5-35B-A3B on a 16GB M2 MacBook Air by offloading MoE expert weight
 
 ## Important Notes
 
+This is a personal experiment, not meant for production. Use at your own risk.
+
 This project was built collaboratively with [Claude](https://claude.ai). Architecture design, debugging, implementation, and this README were developed through iterative conversation — including the hunt for the RMSNorm weight offset bug.
 
 ## Why
@@ -110,7 +112,7 @@ The bottleneck at this point is split between SSD I/O for cache misses and seque
 
 ### Prerequisites
 
-- macOS with Apple Silicon (M1/M2/M3, 16GB+)
+- macOS with Apple Silicon (M1/M2/M3/M4+, 16GB+)
 - External SSD with ~20GB free space
 - Python 3.11+
 - Access to `Qwen/Qwen3.5-35B-A3B` on HuggingFace
