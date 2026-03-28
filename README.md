@@ -208,5 +208,5 @@ llm_16gb/
 - [Qwen3.5 Technical Report](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)
 - [GatedDeltaNet: Gated Delta Networks](https://arxiv.org/abs/2412.06464)
 - [MLX Framework](https://github.com/ml-explore/mlx)
-- [flash-moe](https://github.com/joecummings/flash-moe) - Inspiration for pread-based expert loading
+- [flash-moe](https://github.com/danveloper/flash-moe) - Inspiration for pread-based expert loading
 - HF Transformers `Qwen3_5Moe` implementation (`transformers==5.4.0`)
