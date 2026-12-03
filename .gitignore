@@ -7,3 +7,5 @@ build/
 .venv/
 *.bin
 *.safetensors
+.vscode/
+.DS_Store

@@ -1,20 +1,18 @@
-# llm-16gb
+# qwen3.5-expert-streaming
 
-Running Qwen3.5-35B-A3B on a 16GB M2 MacBook Air by offloading MoE expert weights to an external SSD.
+Running Qwen3.5-35B-A3B on a 16GB M2 MacBook Air by streaming MoE expert weights from an external SSD.
 
-**Result:** ~0.5-2.0 tok/s generation with Q4 experts on SSD + Q8 non-expert weights in RAM. Coherent output with minimal quality loss. **Not practical for daily use, but proves the concept works.**
+> **March 2026.** An early, rough experiment, kept as a record. It isn't maintained and the code is as I left it, debug scripts and all, so I wouldn't build on it. Inspired by [flash-moe](https://github.com/danveloper/flash-moe). Since then, projects like [colibri](https://github.com/JustVugg/colibri), along with inference engine improvements in general, have made expert streaming much more practical.
 
-## Important Notes
+**Result:** ~0.5-2.0 tok/s generation with Q4 experts on SSD + Q8 non-expert weights in RAM. Coherent output with minimal quality loss. Not practical for daily use, but it works.
 
-This is a personal experiment, not meant for production. Use at your own risk.
-
-This project was built collaboratively with [Claude](https://claude.ai). Architecture design, debugging, implementation, and this README were developed through iterative conversation — including the hunt for the RMSNorm weight offset bug.
+Built with [Claude](https://claude.ai): the design, implementation, debugging and this README came out of back-and-forth conversation, including the hunt for the RMSNorm weight offset bug.
 
 ## Why
 
-Most quantized LLMs that fit in 16GB top out around 7-14B parameters. MoE models like Qwen3.5-35B-A3B are interesting because they have 35B total parameters but only activate ~3B per token — meaning 90%+ of the weights are idle at any given moment. The question was: can you keep the idle weights on cheap external storage and still get usable inference?
+Most quantized LLMs that fit in 16GB top out around 7-14B parameters. MoE models like Qwen3.5-35B-A3B are interesting because they have 35B total parameters but only activate ~3B per token, so 90%+ of the weights are idle at any given moment. The question was: can you keep the idle weights on cheap external storage and still get usable inference?
 
-This isn't a new idea. Expert offloading has been explored in research (e.g., flash-moe) and production systems. This project is a from-scratch implementation to understand the tradeoffs firsthand — where the bottlenecks actually are, what cache sizes matter, and whether Q4 experts degrade quality in practice.
+This isn't a new idea. flash-moe was the starting point, and expert offloading shows up in other projects too. This is a from-scratch version to see the tradeoffs firsthand: where the bottlenecks actually are, what cache sizes matter, and whether Q4 experts hurt quality in practice.
 
 ## The Idea
 
@@ -69,7 +67,7 @@ Token → Attention → Router → [top-8 expert IDs] → LRU Cache check
 
 ## Performance
 
-Measured on M2 MacBook Air (16GB, 8-core GPU), external USB-C SSD (~500MB/s):
+Measured on an M2 MacBook Air (16GB, 8-core GPU) with a SanDisk Extreme external SSD over USB-C (~500MB/s):
 
 | Metric                  | Value                                       |
 | ----------------------- | ------------------------------------------- |
@@ -120,10 +118,12 @@ The bottleneck at this point is split between SSD I/O for cache misses and seque
 ### Install
 
 ```bash
-git clone <repo>
-cd llm-16gb
+git clone https://github.com/alexwkleung/qwen3.5-expert-streaming.git
+cd qwen3.5-expert-streaming
 pip install -e .
 ```
+
+The package and commands still use the original `llm-16gb` name.
 
 ### Prepare Weights
 
