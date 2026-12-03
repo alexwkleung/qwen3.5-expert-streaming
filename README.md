@@ -2,6 +2,7 @@
 
 Running Qwen3.5-35B-A3B on a 16GB M2 MacBook Air by streaming MoE expert weights from an external SSD.
 
+> [!NOTE]
 > **March 2026.** An early, rough experiment, kept as a record. It isn't maintained and the code is as I left it, debug scripts and all, so I wouldn't build on it. Inspired by [flash-moe](https://github.com/danveloper/flash-moe). Since then, projects like [colibri](https://github.com/JustVugg/colibri), along with inference engine improvements in general, have made expert streaming much more practical.
 
 **Result:** ~0.5-2.0 tok/s generation with Q4 experts on SSD + Q8 non-expert weights in RAM. Coherent output with minimal quality loss. Not practical for daily use, but it works.
